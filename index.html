@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão e Planejamento Profissional</title>
+    <style>
+        :root {
+            --color-primary: #20a39e;
+            --color-primary-light: #4fc3be;
+            --color-primary-dark: #1a8983;
+            --color-secondary: #ef5350;
+            --color-accent: #ffb74d;
+            --color-success: #66bb6a;
+            --color-info: #42a5f5;
+            --color-bg: #f8f9fa;
+            --color-surface: #ffffff;
+            --color-text: #2c3e50;
+            --color-text-light: #7f8c8d;
+            --color-border: #e0e0e0;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-hover: 0 4px 16px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--color-text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--color-bg);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid var(--color-primary);
+        }
+
+        h1 {
+            color: var(--color-primary-dark);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: var(--color-text-light);
+            font-size: 1.1em;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--color-secondary), #e53935);
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--color-surface);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateX(5px);
+        }
+
+        .card h2 {
+            color: var(--color-primary-dark);
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 {
+            color: var(--color-primary);
+            font-size: 1.3em;
+            margin: 20px 0 10px 0;
+            padding-left: 15px;
+            border-left: 3px solid var(--color-accent);
+        }
+
+        .card p, .card li {
+            color: var(--color-text);
+            margin-bottom: 12px;
+            font-size: 1.05em;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .example-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 4px solid var(--color-info);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .example-box h4 {
+            color: var(--color-info);
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .matrix-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .matrix-item {
+            background: var(--color-surface);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--color-primary);
+        }
+
+        .matrix-item h4 {
+            color: var(--color-primary-dark);
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .quadrant {
+            background: var(--color-surface);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid;
+        }
+
+        .q1 { border-color: #e74c3c; background: rgba(231, 76, 60, 0.05); }
+        .q2 { border-color: #3498db; background: rgba(52, 152, 219, 0.05); }
+        .q3 { border-color: #f39c12; background: rgba(243, 156, 18, 0.05); }
+        .q4 { border-color: #95a5a6; background: rgba(149, 165, 166, 0.05); }
+
+        .formula {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            padding: 15px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #6a1b9a;
+            text-align: center;
+            margin: 15px 0;
+            border: 2px dashed #9c27b0;
+        }
+
+        .tip {
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+            border-left: 4px solid var(--color-success);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .tip strong {
+            color: #2e7d32;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 5px 5px 5px 0;
+        }
+
+        .badge-primary { background: #e3f2fd; color: #1976d2; }
+        .badge-success { background: #e8f5e9; color: #388e3c; }
+        .badge-warning { background: #fff3e0; color: #f57c00; }
+        .badge-info { background: #e1f5fe; color: #0288d1; }
+
+        .raci-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: var(--color-surface);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .raci-table th {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .raci-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .raci-table tr:hover {
+            background: rgba(32, 163, 158, 0.05);
+        }
+
+        .raci-badge {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            border-radius: 50%;
+            font-weight: bold;
+            color: white;
+            font-size: 0.9em;
+        }
+
+        .raci-r { background: #e74c3c; }
+        .raci-a { background: #3498db; }
+        .raci-c { background: #f39c12; }
+        .raci-i { background: #95a5a6; }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .matrix-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .icon {
+            font-size: 1.3em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Gestão e Planejamento Profissional</h1>
+            <p class="subtitle">Guia completo de ferramentas e metodologias para o sucesso organizacional</p>
+        </header>
+
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showSection('plano-trabalho')">📋 Plano de Trabalho</button>
+            <button class="nav-btn" onclick="showSection('priorizacao')">⚡ Ferramentas de Priorização</button>
+            <button class="nav-btn" onclick="showSection('planejamento')">🎯 Planejamento</button>
+            <button class="nav-btn" onclick="showSection('autodesenvolvimento')">🚀 Autodesenvolvimento</button>
+        </div>
+
+        <!-- SEÇÃO: PLANO DE TRABALHO -->
+        <div id="plano-trabalho" class="content-section active">
+            <div class="card">
+                <h2><span class="icon">📋</span> Plano de Trabalho</h2>
+                <p>Um <span class="highlight">plano de trabalho</span> é um documento estratégico que detalha como um projeto será executado, definindo etapas, recursos, responsabilidades, prazos e custos necessários para alcançar os objetivos estabelecidos.</p>
+                
+                <h3>🎯 Definição</h3>
+                <p>É o roteiro que transforma ideias em ações concretas, garantindo que todos os envolvidos saibam exatamente o que fazer, quando fazer e como fazer.</p>
+
+                <h3>📝 Etapas do Plano de Trabalho</h3>
+                
+                <div class="example-box">
+                    <h4>💼 Recursos</h4>
+                    <p>Identificação de tudo que será necessário para executar o projeto:</p>
+                    <ul>
+                        <li><strong>Recursos Humanos:</strong> Equipe qualificada com habilidades específicas</li>
+                        <li><strong>Recursos Materiais:</strong> Equipamentos, ferramentas, espaço físico</li>
+                        <li><strong>Recursos Financeiros:</strong> Orçamento disponível para investimentos</li>
+                        <li><strong>Recursos Tecnológicos:</strong> Softwares, plataformas, sistemas</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <h4>👥 Responsabilidades da Equipe</h4>
+                    <p>Definição clara de quem faz o quê no projeto:</p>
+                    <ul>
+                        <li><strong>Gestor do Projeto:</strong> Lidera e toma decisões estratégicas</li>
+                        <li><strong>Coordenadores:</strong> Supervisionam áreas específicas</li>
+                        <li><strong>Executores:</strong> Realizam as tarefas operacionais</li>
+                        <li><strong>Consultores:</strong> Fornecem expertise quando necessário</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <h4>⏰ Prazos</h4>
+                    <p>Estabelecimento de cronogramas realistas:</p>
+                    <ul>
+                        <li><strong>Marco Inicial:</strong> Data de início do projeto</li>
+                        <li><strong>Entregas Parciais:</strong> Checkpoints ao longo do caminho</li>
+                        <li><strong>Marco Final:</strong> Conclusão do projeto</li>
+                        <li><strong>Margem de Segurança:</strong> Buffer para imprevistos</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <h4>💬 Canais de Comunicação</h4>
+                    <p>Definição de como a equipe irá se comunicar:</p>
+                    <ul>
+                        <li><strong>Reuniões Semanais:</strong> Alinhamento presencial ou online</li>
+                        <li><strong>E-mail:</strong> Comunicações formais e documentação</li>
+                        <li><strong>Mensagens Instantâneas:</strong> WhatsApp, Slack para urgências</li>
+                        <li><strong>Plataformas de Gestão:</strong> Trello, Asana, Monday</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <h4>💰 Custos</h4>
+                    <p>Detalhamento financeiro do projeto:</p>
+                    <ul>
+                        <li><strong>Custos Diretos:</strong> Materiais, mão de obra, equipamentos</li>
+                        <li><strong>Custos Indiretos:</strong> Energia, internet, aluguel</li>
+                        <li><strong>Reserva de Contingência:</strong> 10-15% para imprevistos</li>
+                        <li><strong>ROI Esperado:</strong> Retorno sobre o investimento</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">🎭</span> Matriz RACI</h2>
+                <p>A <span class="highlight">Matriz RACI</span> é uma ferramenta poderosa para definir e comunicar papéis e responsabilidades em projetos.</p>
+
+                <div class="matrix-container">
+                    <div class="matrix-item">
+                        <div class="raci-badge raci-r">R</div>
+                        <h4>Responsável</h4>
+                        <p><strong>(Responsible)</strong></p>
+                        <p>Quem executa a tarefa. Faz o trabalho acontecer.</p>
+                    </div>
+                    <div class="matrix-item">
+                        <div class="raci-badge raci-a">A</div>
+                        <h4>Autoridade</h4>
+                        <p><strong>(Accountable)</strong></p>
+                        <p>Quem aprova e tem a palavra final. Apenas uma pessoa por tarefa.</p>
+                    </div>
+                    <div class="matrix-item">
+                        <div class="raci-badge raci-c">C</div>
+                        <h4>Consultado</h4>
+                        <p><strong>(Consulted)</strong></p>
+                        <p>Quem fornece informações e expertise. Comunicação bidirecional.</p>
+                    </div>
+                    <div class="matrix-item">
+                        <div class="raci-badge raci-i">I</div>
+                        <h4>Informado</h4>
+                        <p><strong>(Informed)</strong></p>
+                        <p>Quem precisa saber dos resultados. Comunicação unidirecional.</p>
+                    </div>
+                </div>
+
+                <h3>📊 Exemplo Prático de Matriz RACI</h3>
+                <table class="raci-table">
+                    <thead>
+                        <tr>
+                            <th>Tarefa</th>
+                            <th>Gerente</th>
+                            <th>Analista</th>
+                            <th>Desenvolvedor</th>
+                            <th>Cliente</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Definir escopo</td>
+                            <td><span class="raci-badge raci-a">A</span></td>
+                            <td><span class="raci-badge raci-r">R</span></td>
+                            <td><span class="raci-badge raci-c">C</span></td>
+                            <td><span class="raci-badge raci-i">I</span></td>
+                        </tr>
+                        <tr>
+                            <td>Desenvolver sistema</td>
+                            <td><span class="raci-badge raci-a">A</span></td>
+                            <td><span class="raci-badge raci-c">C</span></td>
+                            <td><span class="raci-badge raci-r">R</span></td>
+                            <td><span class="raci-badge raci-i">I</span></td>
+                        </tr>
+                        <tr>
+                            <td>Testar produto</td>
+                            <td><span class="raci-badge raci-i">I</span></td>
+                            <td><span class="raci-badge raci-a">A</span></td>
+                            <td><span class="raci-badge raci-r">R</span></td>
+                            <td><span class="raci-badge raci-c">C</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="tip">
+                    <strong>💡 Dica Importante:</strong>
+                    Cada tarefa deve ter apenas UM "A" (Autoridade). Múltiplos aprovadores causam confusão e atrasos!
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">📜</span> Impacto dos Critérios Normativos</h2>
+                <p>Os <span class="highlight">critérios normativos</span> (leis, regulamentos, normas técnicas, políticas internas) impactam diretamente o plano de trabalho:</p>
+                <ul>
+                    <li><strong>Conformidade Legal:</strong> Garantir que todas as ações estejam dentro da lei</li>
+                    <li><strong>Prazos Regulatórios:</strong> Cumprir deadlines impostos por órgãos reguladores</li>
+                    <li><strong>Documentação Obrigatória:</strong> Produzir relatórios e registros exigidos</li>
+                    <li><strong>Certificações Necessárias:</strong> Obter aprovações específicas antes de avançar</li>
+                    <li><strong>Custos de Adequação:</strong> Investir em conformidade com normas</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SEÇÃO: FERRAMENTAS DE PRIORIZAÇÃO -->
+        <div id="priorizacao" class="content-section">
+            <div class="card">
+                <h2><span class="icon">⚡</span> Ferramentas de Priorização</h2>
+                <p>Ferramentas que ajudam a decidir <span class="highlight">o que fazer primeiro</span> quando há múltiplas demandas competindo pela sua atenção.</p>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">🎯</span> Matriz GUT</h2>
+                <p>Avalia problemas com base em três critérios: <strong>G</strong>ravidade, <strong>U</strong>rgência e <strong>T</strong>endência.</p>
+
+                <div class="formula">
+                    Pontuação = G × U × T
+                </div>
+
+                <h3>📊 Escala de Pontuação (1 a 5)</h3>
+                
+                <div class="matrix-container">
+                    <div class="matrix-item">
+                        <h4>📉 Gravidade</h4>
+                        <p>Qual o impacto se o problema não for resolvido?</p>
+                        <ul>
+                            <li><strong>5:</strong> Extremamente grave</li>
+                            <li><strong>4:</strong> Muito grave</li>
+                            <li><strong>3:</strong> Grave</li>
+                            <li><strong>2:</strong> Pouco grave</li>
+                            <li><strong>1:</strong> Sem gravidade</li>
+                        </ul>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>⏰ Urgência</h4>
+                        <p>Quão rápido precisa ser resolvido?</p>
+                        <ul>
+                            <li><strong>5:</strong> Ação imediata</li>
+                            <li><strong>4:</strong> Urgente</li>
+                            <li><strong>3:</strong> Precisa atenção</li>
+                            <li><strong>2:</strong> Pode esperar</li>
+                            <li><strong>1:</strong> Não é urgente</li>
+                        </ul>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>📈 Tendência</h4>
+                        <p>Vai piorar com o tempo?</p>
+                        <ul>
+                            <li><strong>5:</strong> Piora rapidamente</li>
+                            <li><strong>4:</strong> Vai piorar</li>
+                            <li><strong>3:</strong> Piora gradual</li>
+                            <li><strong>2:</strong> Piora lenta</li>
+                            <li><strong>1:</strong> Não piora</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h4>💼 Exemplo Prático</h4>
+                    <p><strong>Problema:</strong> Sistema de TI com falhas recorrentes</p>
+                    <ul>
+                        <li><strong>Gravidade:</strong> 5 (pode causar perda de dados)</li>
+                        <li><strong>Urgência:</strong> 5 (precisa correção imediata)</li>
+                        <li><strong>Tendência:</strong> 4 (pode afetar outros sistemas)</li>
+                        <li><strong>Pontuação GUT:</strong> 5 × 5 × 4 = <span class="highlight">100 pontos</span></li>
+                    </ul>
+                    <p><strong>Conclusão:</strong> Prioridade máxima! Resolver agora.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">🚀</span> Matriz RICE</h2>
+                <p>Ferramenta para priorizar projetos baseada em dados quantitativos.</p>
+
+                <div class="formula">
+                    RICE = (Reach × Impact × Confidence) ÷ Effort
+                </div>
+
+                <h3>📊 Componentes do RICE</h3>
+                
+                <div class="matrix-container">
+                    <div class="matrix-item">
+                        <h4>👥 Reach (Alcance)</h4>
+                        <p>Quantas pessoas serão impactadas?</p>
+                        <p><strong>Exemplo:</strong> 500 clientes por mês</p>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>💥 Impact (Impacto)</h4>
+                        <p>Qual o efeito na vida das pessoas?</p>
+                        <ul>
+                            <li><strong>Massivo:</strong> 3x</li>
+                            <li><strong>Grande:</strong> 2x</li>
+                            <li><strong>Médio:</strong> 1x</li>
+                            <li><strong>Baixo:</strong> 0,5x</li>
+                            <li><strong>Mínimo:</strong> 0,25x</li>
+                        </ul>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>✅ Confidence (Confiança)</h4>
+                        <p>Qual seu nível de certeza?</p>
+                        <ul>
+                            <li><strong>Alto:</strong> 100%</li>
+                            <li><strong>Médio:</strong> 80%</li>
+                            <li><strong>Baixo:</strong> 50%</li>
+                        </ul>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>⚙️ Effort (Esforço)</h4>
+                        <p>Quanto tempo vai levar?</p>
+                        <p><strong>Medido em:</strong> semanas ou meses de trabalho</p>
+                        <p><strong>Exemplo:</strong> 2 meses</p>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h4>💼 Exemplo Prático</h4>
+                    <p><strong>Projeto:</strong> Novo sistema de checkout</p>
+                    <ul>
+                        <li><strong>Reach:</strong> 1.000 clientes/mês</li>
+                        <li><strong>Impact:</strong> 2x (grande)</li>
+                        <li><strong>Confidence:</strong> 80%</li>
+                        <li><strong>Effort:</strong> 3 meses</li>
+                    </ul>
+                    <div class="formula">
+                        RICE = (1.000 × 2 × 0,8) ÷ 3 = 533 pontos
+                    </div>
+                    <p><strong>Quanto maior o score, maior a prioridade!</strong></p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">💰</span> Matriz Custo × Benefício</h2>
+                <p>Compara o investimento necessário com o retorno esperado de cada iniciativa.</p>
+
+                <div class="matrix-container">
+                    <div class="quadrant q1">
+                        <h4>🏆 Alto Benefício + Baixo Custo</h4>
+                        <p><strong>Ação:</strong> Prioridade máxima! Execute imediatamente.</p>
+                        <p><strong>Exemplo:</strong> Automatizar processo manual simples</p>
+                    </div>
+                    <div class="quadrant q2">
+                        <h4>⚖️ Alto Benefício + Alto Custo</h4>
+                        <p><strong>Ação:</strong> Avaliar viabilidade e planejar cuidadosamente.</p>
+                        <p><strong>Exemplo:</strong> Implementar novo ERP</p>
+                    </div>
+                    <div class="quadrant q3">
+                        <h4>🤔 Baixo Benefício + Baixo Custo</h4>
+                        <p><strong>Ação:</strong> Fazer quando sobrar tempo ou delegar.</p>
+                        <p><strong>Exemplo:</strong> Pequenas melhorias estéticas</p>
+                    </div>
+                    <div class="quadrant q4">
+                        <h4>❌ Baixo Benefício + Alto Custo</h4>
+                        <p><strong>Ação:</strong> Evitar! Não vale o investimento.</p>
+                        <p><strong>Exemplo:</strong> Recursos que poucos usarão</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">📌</span> Matriz de Eisenhower</h2>
+                <p>Organiza tarefas baseando-se em dois critérios: <span class="highlight">Urgência</span> e <span class="highlight">Importância</span>.</p>
+
+                <div class="matrix-container">
+                    <div class="quadrant q1">
+                        <h4>🔥 Urgente e Importante</h4>
+                        <p><strong>Ação:</strong> FAZER AGORA</p>
+                        <p>Crises, prazos apertados, emergências</p>
+                        <p><strong>Exemplo:</strong> Corrigir falha crítica no sistema, entregar projeto hoje</p>
+                    </div>
+                    <div class="quadrant q2">
+                        <h4>📅 Importante, mas Não Urgente</h4>
+                        <p><strong>Ação:</strong> AGENDAR</p>
+                        <p>Planejamento, desenvolvimento, relacionamentos</p>
+                        <p><strong>Exemplo:</strong> Estudar, fazer exercícios, planejar estratégia</p>
+                        <div class="tip">
+                            <strong>💡 Dica:</strong> Este é o quadrante mais estratégico! Investir tempo aqui reduz crises futuras.
+                        </div>
+                    </div>
+                    <div class="quadrant q3">
+                        <h4>⚡ Urgente, mas Não Importante</h4>
+                        <p><strong>Ação:</strong> DELEGAR</p>
+                        <p>Interrupções, algumas reuniões, solicitações de outros</p>
+                        <p><strong>Exemplo:</strong> Responder e-mails rotineiros, reunião sem pauta clara</p>
+                    </div>
+                    <div class="quadrant q4">
+                        <h4>🗑️ Nem Urgente, Nem Importante</h4>
+                        <p><strong>Ação:</strong> ELIMINAR</p>
+                        <p>Distrações, atividades que não agregam valor</p>
+                        <p><strong>Exemplo:</strong> Redes sociais excessivas, reuniões desnecessárias</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO: PLANEJAMENTO -->
+        <div id="planejamento" class="content-section">
+            <div class="card">
+                <h2><span class="icon">🎯</span> Planejamento Organizacional</h2>
+                <p>O <span class="highlight">planejamento</span> é o processo de definir objetivos e determinar a melhor forma de alcançá-los.</p>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">🏢</span> Níveis de Planejamento</h2>
+                
+                <div class="example-box">
+                    <h4>🎯 Planejamento Estratégico</h4>
+                    <p><span class="badge badge-info">Longo Prazo: 5 a 10 anos</span> <span class="badge badge-primary">Nível: Alta Direção</span></p>
+                    <p><strong>O que é:</strong> Define o rumo geral da organização, sua visão de futuro e objetivos de longo prazo.</p>
+                    <p><strong>Foco:</strong> Toda a organização</p>
+                    <p><strong>Responsáveis:</strong> Presidentes, diretores, conselho</p>
+                    <p><strong>Exemplo:</strong> "Expandir para 3 novos países até 2030"</p>
+                </div>
+
+                <div class="example-box">
+                    <h4>⚙️ Planejamento Tático</h4>
+                    <p><span class="badge badge-warning">Médio Prazo: 1 a 3 anos</span> <span class="badge badge-primary">Nível: Gerencial</span></p>
+                    <p><strong>O que é:</strong> Traduz a estratégia em metas específicas para cada departamento.</p>
+                    <p><strong>Foco:</strong> Departamentos (Marketing, RH, Produção, etc.)</p>
+                    <p><strong>Responsáveis:</strong> Gerentes, coordenadores</p>
+                    <p><strong>Exemplo:</strong> "Aumentar capacidade de produção em 20% nos próximos 2 anos"</p>
+                </div>
+
+                <div class="example-box">
+                    <h4>🔧 Planejamento Operacional</h4>
+                    <p><span class="badge badge-success">Curto Prazo: 3 a 6 meses</span> <span class="badge badge-primary">Nível: Operacional</span></p>
+                    <p><strong>O que é:</strong> Define as ações do dia a dia para executar os planos táticos.</p>
+                    <p><strong>Foco:</strong> Tarefas e atividades específicas</p>
+                    <p><strong>Responsáveis:</strong> Supervisores, equipe operacional</p>
+                    <p><strong>Exemplo:</strong> "Reduzir tempo de produção em 10% nos próximos 6 meses"</p>
+                </div>
+
+                <div class="tip">
+                    <strong>💡 Relação entre os níveis:</strong>
+                    Os três níveis são interdependentes! O estratégico define a visão, o tático desdobra em metas departamentais e o operacional executa no dia a dia.
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">🎯</span> Metas SMART</h2>
+                <p>Metas eficazes seguem o acrônimo SMART - uma fórmula para criar objetivos claros e alcançáveis.</p>
+
+                <div class="matrix-container">
+                    <div class="matrix-item">
+                        <h4>S - Específica (Specific)</h4>
+                        <p>Seja claro e preciso sobre o que deseja alcançar.</p>
+                        <p><strong>❌ Ruim:</strong> "Melhorar vendas"</p>
+                        <p><strong>✅ Bom:</strong> "Aumentar vendas online"</p>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>M - Mensurável (Measurable)</h4>
+                        <p>Defina como vai medir o progresso.</p>
+                        <p><strong>❌ Ruim:</strong> "Aumentar vendas online"</p>
+                        <p><strong>✅ Bom:</strong> "Aumentar vendas online em 25%"</p>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>A - Alcançável (Achievable)</h4>
+                        <p>Seja ambicioso, mas realista.</p>
+                        <p><strong>❌ Ruim:</strong> "Aumentar 500% em 1 mês"</p>
+                        <p><strong>✅ Bom:</strong> "Aumentar 25% com recursos disponíveis"</p>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>R - Relevante (Relevant)</h4>
+                        <p>Alinhe com objetivos maiores.</p>
+                        <p><strong>❌ Ruim:</strong> Meta que não impacta negócio</p>
+                        <p><strong>✅ Bom:</strong> Meta alinhada à estratégia</p>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>T - Temporal (Time-bound)</h4>
+                        <p>Defina prazo claro.</p>
+                        <p><strong>❌ Ruim:</strong> "Algum dia aumentar vendas"</p>
+                        <p><strong>✅ Bom:</strong> "Até dezembro deste ano"</p>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h4>✅ Exemplos de Metas SMART</h4>
+                    <ul>
+                        <li><strong>Vendas:</strong> "Aumentar as vendas em 20% nos próximos 6 meses, lançando 3 campanhas de marketing digital"</li>
+                        <li><strong>RH:</strong> "Reduzir turnover em 15% até o final do ano, implementando programa de desenvolvimento"</li>
+                        <li><strong>Atendimento:</strong> "Elevar satisfação do cliente de 80% para 95% até dezembro, com treinamentos mensais"</li>
+                        <li><strong>Produção:</strong> "Reduzir custos operacionais em 10% nos próximos 5 meses, otimizando 3 processos principais"</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">💼</span> Recursos Organizacionais</h2>
+                <p>São todos os <span class="highlight">ativos e capacidades</span> que uma organização possui para atingir seus objetivos.</p>
+
+                <h3>📦 Tipos de Recursos</h3>
+                
+                <div class="matrix-container">
+                    <div class="matrix-item">
+                        <h4>👥 Recursos Humanos</h4>
+                        <ul>
+                            <li>Conhecimento e expertise da equipe</li>
+                            <li>Habilidades técnicas e comportamentais</li>
+                            <li>Liderança e gestão</li>
+                            <li>Motivação e engajamento</li>
+                        </ul>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>💰 Recursos Financeiros</h4>
+                        <ul>
+                            <li>Capital disponível</li>
+                            <li>Investimentos e aplicações</li>
+                            <li>Linhas de crédito</li>
+                            <li>Fluxo de caixa</li>
+                        </ul>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>🏭 Recursos Materiais</h4>
+                        <ul>
+                            <li>Instalações e edifícios</li>
+                            <li>Equipamentos e máquinas</li>
+                            <li>Matéria-prima e insumos</li>
+                            <li>Estoque de produtos</li>
+                        </ul>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>💻 Recursos Tecnológicos</h4>
+                        <ul>
+                            <li>Softwares e sistemas</li>
+                            <li>Hardware e infraestrutura TI</li>
+                            <li>Patentes e propriedade intelectual</li>
+                            <li>Automação e inovação</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">📅</span> Cronograma e Gráfico de Gantt</h2>
+                <p>Ferramentas visuais para gerenciar prazos e acompanhar o progresso do projeto.</p>
+
+                <h3>📊 O que é um Cronograma?</h3>
+                <p>Lista de atividades com suas respectivas datas de início e término, permitindo visualizar quando cada tarefa deve ser executada.</p>
+
+                <h3>📈 Gráfico de Gantt</h3>
+                <p>Representação visual do cronograma em formato de barras horizontais, mostrando:</p>
+                <ul>
+                    <li><strong>Duração das tarefas:</strong> Comprimento das barras</li>
+                    <li><strong>Dependências:</strong> Quais tarefas dependem de outras</li>
+                    <li><strong>Progresso:</strong> Percentual concluído de cada atividade</li>
+                    <li><strong>Marcos:</strong> Pontos importantes de entrega</li>
+                    <li><strong>Recursos alocados:</strong> Quem está responsável</li>
+                </ul>
+
+                <div class="example-box">
+                    <h4>💼 Exemplo de Cronograma</h4>
+                    <table class="raci-table">
+                        <thead>
+                            <tr>
+                                <th>Tarefa</th>
+                                <th>Início</th>
+                                <th>Fim</th>
+                                <th>Duração</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Planejamento</td>
+                                <td>01/11</td>
+                                <td>15/11</td>
+                                <td>2 semanas</td>
+                                <td><span class="badge badge-success">Concluído</span></td>
+                            </tr>
+                            <tr>
+                                <td>Desenvolvimento</td>
+                                <td>16/11</td>
+                                <td>15/12</td>
+                                <td>1 mês</td>
+                                <td><span class="badge badge-warning">Em andamento</span></td>
+                            </tr>
+                            <tr>
+                                <td>Testes</td>
+                                <td>16/12</td>
+                                <td>31/12</td>
+                                <td>2 semanas</td>
+                                <td><span class="badge badge-info">Aguardando</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>💻 Softwares Populares</h3>
+                <div class="matrix-container">
+                    <div class="matrix-item">
+                        <h4>Trello</h4>
+                        <p>Gestão visual com quadros Kanban</p>
+                        <span class="badge badge-success">Gratuito</span>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>Asana</h4>
+                        <p>Planejamento de projetos e tarefas</p>
+                        <span class="badge badge-warning">Freemium</span>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>Monday.com</h4>
+                        <p>Plataforma completa de gestão</p>
+                        <span class="badge badge-warning">Pago</span>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>Microsoft Project</h4>
+                        <p>Gráficos de Gantt profissionais</p>
+                        <span class="badge badge-warning">Pago</span>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>Notion</h4>
+                        <p>Documentação e gestão flexível</p>
+                        <span class="badge badge-success">Gratuito</span>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>ClickUp</h4>
+                        <p>Tudo-em-um para produtividade</p>
+                        <span class="badge badge-success">Gratuito</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO: AUTODESENVOLVIMENTO -->
+        <div id="autodesenvolvimento" class="content-section">
+            <div class="card">
+                <h2><span class="icon">🚀</span> Autodesenvolvimento</h2>
+                <p>O <span class="highlight">autodesenvolvimento</span> é o processo contínuo de aprimoramento pessoal e profissional através de objetivos claros e aprendizado constante.</p>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">🎯</span> Definição de Objetivos e Metas Pessoais</h2>
+                <p>Crescer profissionalmente começa com saber para onde você quer ir.</p>
+
+                <h3>🗺️ Como Definir Objetivos de Carreira</h3>
+                <ul>
+                    <li><strong>Autoconhecimento:</strong> Identifique seus pontos fortes, fracos e paixões</li>
+                    <li><strong>Visão de Futuro:</strong> Onde você quer estar daqui a 5 anos?</li>
+                    <li><strong>Metas SMART:</strong> Transforme sonhos em objetivos mensuráveis</li>
+                    <li><strong>Plano de Ação:</strong> Liste os passos necessários para chegar lá</li>
+                    <li><strong>Revisão Periódica:</strong> Ajuste rotas conforme aprende e cresce</li>
+                </ul>
+
+                <div class="example-box">
+                    <h4>✅ Exemplos de Objetivos Pessoais SMART</h4>
+                    <ul>
+                        <li><strong>Carreira:</strong> "Conseguir promoção para cargo de liderança até dezembro de 2025, liderando 2 projetos importantes"</li>
+                        <li><strong>Educação:</strong> "Concluir certificação em Gestão de Projetos até junho de 2025, estudando 5 horas por semana"</li>
+                        <li><strong>Networking:</strong> "Expandir rede profissional para 100 contatos relevantes até fim do ano, participando de 2 eventos mensais"</li>
+                        <li><strong>Habilidades:</strong> "Aprender inglês intermediário em 12 meses, praticando 30 minutos diariamente"</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">🏢</span> Referências Institucionais</h2>
+                <p>Utilize recursos e programas oferecidos pela sua organização para se desenvolver:</p>
+
+                <div class="matrix-container">
+                    <div class="matrix-item">
+                        <h4>📚 Programas de Treinamento</h4>
+                        <ul>
+                            <li>Cursos internos oferecidos</li>
+                            <li>Workshops e seminários</li>
+                            <li>Certificações patrocinadas</li>
+                            <li>Plataformas de e-learning</li>
+                        </ul>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>👥 Mentoria e Coaching</h4>
+                        <ul>
+                            <li>Programas de mentoria</li>
+                            <li>Feedback de líderes</li>
+                            <li>Coaching executivo</li>
+                            <li>Grupos de desenvolvimento</li>
+                        </ul>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>📈 Plano de Carreira</h4>
+                        <ul>
+                            <li>PDI - Plano de Desenvolvimento Individual</li>
+                            <li>Trilhas de carreira definidas</li>
+                            <li>Critérios para promoções</li>
+                            <li>Avaliações de desempenho</li>
+                        </ul>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>🎓 Educação Continuada</h4>
+                        <ul>
+                            <li>Reembolso de cursos</li>
+                            <li>Parcerias com universidades</li>
+                            <li>Congressos e conferências</li>
+                            <li>Programas de pós-graduação</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tip">
+                    <strong>💡 Dica Importante:</strong>
+                    Converse com o RH sobre as oportunidades disponíveis. Muitas empresas têm programas excelentes que os colaboradores desconhecem!
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">⚖️</span> Valores Pessoais e Profissionais</h2>
+                <p>Seus <span class="highlight">valores</span> são princípios que guiam suas decisões e comportamentos.</p>
+
+                <h3>💼 Valores Profissionais Comuns</h3>
+                <div class="matrix-container">
+                    <div class="matrix-item">
+                        <h4>🎯 Excelência</h4>
+                        <p>Buscar sempre fazer o melhor trabalho possível, com qualidade e dedicação.</p>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>🤝 Integridade</h4>
+                        <p>Agir com ética, honestidade e transparência em todas as situações.</p>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>🚀 Inovação</h4>
+                        <p>Buscar novas soluções, questionar o status quo e propor melhorias.</p>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>🤝 Colaboração</h4>
+                        <p>Trabalhar em equipe, compartilhar conhecimento e ajudar colegas.</p>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>📈 Crescimento</h4>
+                        <p>Estar sempre aprendendo, se desenvolvendo e evoluindo.</p>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>⚖️ Equilíbrio</h4>
+                        <p>Buscar harmonia entre vida pessoal e profissional.</p>
+                    </div>
+                </div>
+
+                <h3>🧭 Como Identificar Seus Valores</h3>
+                <ul>
+                    <li><strong>Reflexão:</strong> O que é realmente importante para você?</li>
+                    <li><strong>Experiências Passadas:</strong> Quando você se sentiu mais realizado?</li>
+                    <li><strong>Decisões:</strong> Que princípios guiam suas escolhas?</li>
+                    <li><strong>Conflitos:</strong> O que te incomoda profundamente?</li>
+                    <li><strong>Admiração:</strong> Que qualidades você admira em outras pessoas?</li>
+                </ul>
+
+                <div class="example-box">
+                    <h4>🎯 Exercício Prático: Alinhamento de Valores</h4>
+                    <p><strong>Passo 1:</strong> Liste seus 5 principais valores pessoais</p>
+                    <p><strong>Passo 2:</strong> Liste os valores da sua empresa atual</p>
+                    <p><strong>Passo 3:</strong> Identifique pontos de alinhamento e desalinhamento</p>
+                    <p><strong>Passo 4:</strong> Reflita: Como você pode viver seus valores no trabalho?</p>
+                    <p><strong>Resultado:</strong> Maior satisfação profissional quando há alinhamento entre valores pessoais e organizacionais!</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">📖</span> Estratégias para Autodesenvolvimento</h2>
+                
+                <div class="matrix-container">
+                    <div class="matrix-item">
+                        <h4>📚 Aprendizado Contínuo</h4>
+                        <ul>
+                            <li>Leia livros da sua área</li>
+                            <li>Faça cursos online</li>
+                            <li>Participe de webinars</li>
+                            <li>Ouça podcasts relevantes</li>
+                        </ul>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>🤝 Networking</h4>
+                        <ul>
+                            <li>Conecte-se no LinkedIn</li>
+                            <li>Participe de eventos</li>
+                            <li>Entre em grupos profissionais</li>
+                            <li>Compartilhe conhecimento</li>
+                        </ul>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>💼 Desafios Profissionais</h4>
+                        <ul>
+                            <li>Aceite projetos desafiadores</li>
+                            <li>Voluntarie-se para liderar</li>
+                            <li>Saia da zona de conforto</li>
+                            <li>Busque feedbacks constantes</li>
+                        </ul>
+                    </div>
+                    <div class="matrix-item">
+                        <h4>🧘 Bem-estar Pessoal</h4>
+                        <ul>
+                            <li>Cuide da saúde física</li>
+                            <li>Pratique mindfulness</li>
+                            <li>Durma adequadamente</li>
+                            <li>Mantenha hobbies</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tip">
+                    <strong>🌟 Lembre-se:</strong>
+                    O autodesenvolvimento é uma jornada, não um destino. Comemore pequenas conquistas e seja paciente consigo mesmo. Cada passo, por menor que seja, te leva mais perto de onde você quer chegar!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Esconder todas as seções
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remover classe active de todos os botões
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Mostrar seção selecionada
+            document.getElementById(sectionId).classList.add('active');
+
+            // Adicionar classe active ao botão clicado
+            event.target.classList.add('active');
+
+            // Scroll suave para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
+
